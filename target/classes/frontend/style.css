@@ -1,0 +1,81 @@
+/* style.css */
+.root {
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-background-color: #f4f6f8;
+}
+
+.header {
+    -fx-padding: 15;
+    -fx-background-color: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 8, 0, 0, 2);
+}
+
+.section-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3498db;
+    -fx-padding: 0 0 10 0;
+}
+
+.input-label {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7f8c8d;
+    -fx-font-weight: bold;
+}
+
+.input-area {
+    -fx-font-family: "Consolas", monospace;
+    -fx-font-size: 12px;
+}
+
+/* Buttons */
+.button {
+    -fx-cursor: hand;
+    -fx-background-radius: 5;
+    -fx-font-weight: bold;
+    -fx-padding: 8 15;
+}
+
+.accent-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+}
+.accent-button:hover { -fx-background-color: #2980b9; }
+
+.control-button {
+    -fx-background-color: #27ae60;
+    -fx-text-fill: white;
+}
+.control-button:hover { -fx-background-color: #219150; }
+
+.ghost-button {
+    -fx-background-color: transparent;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 5;
+    -fx-text-fill: #7f8c8d;
+}
+.ghost-button:hover { -fx-background-color: #ecf0f1; }
+
+.stat-label {
+    -fx-font-family: "Consolas", monospace;
+    -fx-background-color: #ecf0f1;
+    -fx-padding: 5 10;
+    -fx-background-radius: 4;
+}
+
+.board-surface {
+    -fx-padding: 20;
+}

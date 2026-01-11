@@ -1,0 +1,9 @@
+3 3 3
+DEFAULT
+A
+AA
+B
+BB
+CC
+C
+

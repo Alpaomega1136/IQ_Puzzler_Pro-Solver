@@ -1,0 +1,9 @@
+AGGGC
+AABCC
+EEBBF
+EEDFF
+EDDFF
+
+Waktu pencarian: 228 ms
+
+Banyak kasus yang ditinjau: 1313207

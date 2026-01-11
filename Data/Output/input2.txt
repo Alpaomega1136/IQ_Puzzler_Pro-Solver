@@ -1,0 +1,9 @@
+###A###
+#BBAAA#
+BBBCCCC
+#ZZZCD#
+###Z###
+
+Waktu pencarian: 2 ms
+
+Banyak kasus yang ditinjau: 9285

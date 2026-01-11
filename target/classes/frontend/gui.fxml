@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="frontend.GUIController"
+            prefWidth="1100.0" prefHeight="750.0" styleClass="root">
+
+    <top>
+        <VBox styleClass="header" alignment="CENTER" spacing="5">
+            <Label text="IQ Puzzler Pro Solver" styleClass="title"/>
+        </VBox>
+    </top>
+
+    <left>
+        <VBox spacing="15.0" styleClass="panel" prefWidth="350.0" BorderPane.alignment="TOP_CENTER">
+            <BorderPane.margin>
+                <Insets top="20" left="20" bottom="20" right="10"/>
+            </BorderPane.margin>
+
+            <Label text="Pengaturan Papan" styleClass="section-title"/>
+            
+            <GridPane hgap="10" vgap="10">
+                <VBox spacing="2" GridPane.columnIndex="0">
+                    <Label text="Rows (N)" styleClass="input-label"/>
+                    <TextField fx:id="nField" promptText="5"/>
+                </VBox>
+                <VBox spacing="2" GridPane.columnIndex="1">
+                    <Label text="Cols (M)" styleClass="input-label"/>
+                    <TextField fx:id="mField" promptText="5"/>
+                </VBox>
+                <VBox spacing="2" GridPane.columnIndex="2">
+                    <Label text="Blocks (P)" styleClass="input-label"/>
+                    <TextField fx:id="pField" promptText="7"/>
+                </VBox>
+            </GridPane>
+
+            <VBox spacing="5">
+                <Label text="Mode Permainan" styleClass="input-label"/>
+                <ChoiceBox fx:id="modeChoice" maxWidth="Infinity"/>
+            </VBox>
+
+            <Separator/>
+
+            <VBox fx:id="customInputBox" spacing="5" managed="false" visible="false">
+                <Label text="Konfigurasi Custom Board (X = lubang, . = isi)" styleClass="input-label"/>
+                <TextArea fx:id="customBoardArea" prefRowCount="5" styleClass="input-area" 
+                          promptText="Contoh:&#10;XX...&#10;..XX.&#10;....."/>
+            </VBox>
+
+            <VBox spacing="5" VBox.vgrow="ALWAYS">
+                <Label text="Daftar Blok (Puzzle Pieces)" styleClass="input-label"/>
+                <TextArea fx:id="blocksArea" VBox.vgrow="ALWAYS" styleClass="input-area" 
+                          promptText="Masukkan bentuk blok disini...&#10;A&#10;AA&#10;&#10;B&#10;BB"/>
+            </VBox>
+
+            <HBox spacing="10">
+                <Button text="Load TXT" onAction="#onLoadClicked" styleClass="ghost-button" prefWidth="100"/>
+                <Button text="Clear" onAction="#onClearClicked" styleClass="ghost-button" prefWidth="100"/>
+                <Button fx:id="solveButton" text="SOLVE" onAction="#onSolveClicked" styleClass="accent-button" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane styleClass="panel" BorderPane.alignment="CENTER">
+            <BorderPane.margin>
+                <Insets top="20" left="10" bottom="20" right="20"/>
+            </BorderPane.margin>
+            
+            <VBox spacing="15" alignment="CENTER">
+                <HBox spacing="20" alignment="CENTER" style="-fx-padding: 0 0 10 0;">
+                    <Label fx:id="statusLabel" text="Siap." style="-fx-font-weight: bold; -fx-text-fill: #7f8c8d;"/>
+                    <Separator orientation="VERTICAL"/>
+                    <Label fx:id="timeLabel" text="Waktu: - ms" styleClass="stat-label"/>
+                    <Label fx:id="casesLabel" text="Iterasi: -" styleClass="stat-label"/>
+                </HBox>
+
+                <StackPane VBox.vgrow="ALWAYS" style="-fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-border-style: dashed;">
+                    <ScrollPane fitToWidth="true" fitToHeight="true" style="-fx-background-color:transparent; -fx-background: transparent;">
+                        <content>
+                            <StackPane fx:id="boardContainer" styleClass="board-surface">
+                                <GridPane fx:id="boardGrid" alignment="CENTER" hgap="0.0" vgap="0.0"/>
+                            </StackPane>
+                        </content>
+                    </ScrollPane>
+                </StackPane>
+
+                <HBox fx:id="saveBox" spacing="10" alignment="CENTER" visible="false">
+                    <Label text="Nama file:" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="saveNameField" promptText="hasil" prefWidth="160"/>
+                    <Button text="Save TXT" onAction="#onSaveTxtClicked" styleClass="control-button"/>
+                    <Button text="Save PNG" onAction="#onSaveImgClicked" styleClass="control-button"/>
+                </HBox>
+            </VBox>
+        </StackPane>
+    </center>
+
+</BorderPane>
